@@ -1,0 +1,223 @@
+/* 主样式文件 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Microsoft YaHei', Arial, sans-serif;
+    background: linear-gradient(135deg, #0c3b6b 0%, #1a9369 100%);
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.header {
+    background: linear-gradient(45deg, #0c3b6b, #1a9369);
+    color: white;
+    padding: 40px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+    opacity: 0.3;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 2.8em;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    position: relative;
+}
+
+.header p {
+    margin: 15px 0 0;
+    font-size: 1.3em;
+    opacity: 0.9;
+    position: relative;
+    font-weight: 300;
+}
+
+.content {
+    padding: 40px 30px;
+}
+
+.highlight {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 40px;
+    border-left: 5px solid #1a9369;
+}
+
+.highlight h3 {
+    color: #0c3b6b;
+    margin-bottom: 15px;
+    font-size: 1.5em;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 40px 0;
+}
+
+.stat-card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.stat-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-number {
+    font-size: 3em;
+    font-weight: bold;
+    color: #1a9369;
+    margin-bottom: 10px;
+}
+
+.stat-label {
+    font-size: 1.1em;
+    color: #666;
+    font-weight: 500;
+}
+
+.timeline {
+    position: relative;
+    margin: 50px 0;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 30px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, #0c3b6b, #1a9369);
+    border-radius: 3px;
+}
+
+.goal-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 40px;
+    position: relative;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+}
+
+.goal-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.goal-icon {
+    font-size: 2em;
+    background: white;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    flex-shrink: 0;
+    z-index: 2;
+    transition: transform 0.3s ease;
+}
+
+.goal-icon:hover {
+    transform: scale(1.1);
+}
+
+.goal-content {
+    flex: 1;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.goal-title {
+    font-size: 1.3em;
+    font-weight: 600;
+    color: #0c3b6b;
+    margin-bottom: 10px;
+}
+
+.goal-description {
+    color: #666;
+    line-height: 1.6;
+}
+
+.footer {
+    background: #f8f9fa;
+    padding: 20px;
+    text-align: center;
+    color: #666;
+    border-top: 1px solid #e9ecef;
+}
+
+.footer p {
+    margin: 5px 0;
+}
+
+@media (max-width: 768px) {
+    .header h1 { font-size: 2em; }
+    .header p { font-size: 1.1em; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .goal-item { flex-direction: column; }
+    .goal-icon { margin-right: 0; margin-bottom: 15px; }
+    .timeline::before { left: 30px; }
+}
+
+@media (max-width: 480px) {
+    .container { margin: 10px; border-radius: 15px; }
+    .content { padding: 20px 15px; }
+    .stats-grid { grid-template-columns: 1fr; }
+    .stat-number { font-size: 2.5em; }
+}
